@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio Website</title>
-    <link rel="stylesheet" href="style.css"></link>
+    <link rel="stylesheet" href="style.css">
     <script src="https://kit.fontawesome.com/19e3dbf869.js" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -36,13 +36,16 @@
             </div>
             <div class="about-col-2">
                 <h1 class="sub-title">About Me</h1>
-                <p>I am a junior at New York University majoring in Computer Engineering with a minor in Game Engineering.
-                I have an interest in Game Development, Computer Architecture, and Embedded Systems, and I enjoy
-                learning how hardware and software interact to create real-time applications.</p>
+                <p>I am a senior at New York University majoring in Computer Engineering with a 
+                    minor in Game Engineering. I focus on embedded systems and computer 
+                    architecture, writing C/C++ firmware for microcontrollers like the nRF52840 
+                    and ATmega32U4, and working with UART, I2C, and BLE. I enjoy building real-time systems 
+                    where hardware and software meet, from wearable devices to games.
+                </p>
 
                 <div class="about-tab-titles">
-                    <p class="about-tab-links active-link" onclick="opentab('education')">Education</p>
-                    <p class="about-tab-links" onclick="opentab('skills')">Skills</p>
+                    <p class="about-tab-links active-link" onclick="opentab(event, 'education')">Education</p>
+                    <p class="about-tab-links" onclick="opentab(event, 'skills')">Skills</p>
                 </div>
                 <div class="about-tab-contents active-tab" id="education">
                     <ul>
@@ -53,7 +56,7 @@
                     <ul>
                         <li><span>Game Development</span><br>Designing 2D Games</li>
                         <li><span>UI/UX</span><br>Designing Web Interfaces</li>
-                        <li><span>Coding Languages</span><br>C/C++<br>Python<br>HTML/CSS<br>Verilog</li>
+                        <li><span>Coding Languages</span><br>C/C++<br>Python<br>HTML/CSS<br>Verilog<br>Javascript</li>
                     </ul>
                 </div>
             </div>
@@ -65,15 +68,44 @@
     <div class="container">
         <h1 class="sub-title">Projects</h1>
         <div class="projects-list">
+            <a href="mii-melody.html">
+                <div class="project-item">
+                    <div class="row">
+                        <div class="project-item-description">
+                            <h2>Mii Melody</h2>
+                            <p>An interactive virtual music stage developed using WebGL and JavaScript, featuring 
+                                custom shaders, 3D geometry, lighting, and animated visual effects.</p>
+                        </div>
+                        <div class="project-item-icon">
+                            <!-- <i class="fa-solid fa-puzzle-piece"></i> -->
+                        </div>
+                    </div>
+                </div>
+            </a>
+            <a href="case-zero.html">
+                <div class="project-item">
+                    <div class="row">
+                        <div class="project-item-description">
+                            <h2>Case Zero</h2>
+                            <p>An augmented reality murder mystery game where players investigate a crime 
+                                scene by examining and interacting with virtual objects in their surroundings.</p>
+                        </div>
+                        <div class="project-item-icon">
+                            <!-- <i class="fa-solid fa-puzzle-piece"></i> -->
+                        </div>
+                    </div>
+                </div>
+            </a>
             <a href="reflexion.html">
                 <div class="project-item">
                     <div class="row">
                         <div class="project-item-description">
                             <h2>Reflexion</h2>
-                            <p>A 2D top-down puzzle game built in C++ using OpenGL, featuring three levels that increase in difficulty.</p>
+                            <p>A 2D top-down puzzle game built in C++ using OpenGL, featuring
+                                 three levels that increase in difficulty.</p>
                         </div>
                         <div class="project-item-icon">
-                            <i class="fa-solid fa-puzzle-piece"></i>
+                            <!-- <i class="fa-solid fa-puzzle-piece"></i> -->
                         </div>
                     </div>
                 </div>
@@ -119,15 +151,15 @@
 <script>
     var tablinks = document.getElementsByClassName("about-tab-links");
     var tabcontents = document.getElementsByClassName("about-tab-contents");
-    
-    function opentab(tabname){
+
+    function opentab(e, tabname){
         for(tablink of tablinks){
             tablink.classList.remove("active-link");
         }
         for(tabcontent of tabcontents){
             tabcontent.classList.remove("active-tab");
         }
-        event.currentTarget.classList.add("active-link");
+        e.currentTarget.classList.add("active-link");
         document.getElementById(tabname).classList.add("active-tab");
     }
 </script>
