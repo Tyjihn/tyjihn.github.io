@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Zero - Murder Mystery AR Game</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://kit.fontawesome.com/19e3dbf869.js" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="container">
+    <nav>
+        <ul id="sidemenu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#projects">Projects</a></li>
+            <li><a href="index.html#contacts">Contact</a></li>
+            <i class="fa-solid fa-xmark" onclick="closemenu()"></i>
+        </ul>
+        <i class="fa-solid fa-bars" onclick="openmenu()"></i>
+    </nav>
+</div>
+<!-- ---------------project---------------- -->
+<div id="project">
+    <div class="container">
+        <div class="row">
+            <div class="project-col-1">
+                <h1 class="project-header">Case Zero</h1>
+                <p> An augmented reality murder mystery game where players investigate a crime scene by interacting with 
+                    virtual objects in their environment. Features a branching, non-linear investigation system that 
+                    allows players to freely examine the scene and uncover clues while progressing through the storyline.</p>
+                <p> <span>Head Programmer on a team of 3, writing 80-85% of the code.</span>
+                </p>
+                <p class="project-github-link">
+                    <a href="assets/case-zero_report.pdf" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-solid fa-file-pdf"></i> Project Report
+                    </a>
+                </p>
+            </div>
+            <div class="project-col-2">
+                <img src="assets/case-zero.png" alt="Case Zero gameplay showing virtual clues in a real room">
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <div class="project-info-list">
+            <div class="row">
+                <div class="project-info-col-1">
+                    <h2><span>Features</span></h2>
+                    <ul>
+                        <li>Object placement algorithm that adapts the crime scene to any room</li>
+                        <li>Gate system that unlocks clues in story order</li>
+                        <li>Voice interrogation of AI suspects with saved transcripts</li>
+                        <li>Wrist menu and evidence interactions like fingerprinting and forensics</li>
+                    </ul>
+                </div>
+                <div class="project-info-col-2">
+                    <h2><span>Tech Stack</span></h2>
+                    <ul>
+                        <li><span>C#</span>: core game logic and architecture</li>
+                        <li><span>Unity / Meta XR SDK</span>: Meta Quest build and room scanning</li>
+                        <li><span>AR Foundation</span>: plane detection, anchors, and raycasting</li>
+                        <li><span>Meta Horizon Link</span>: testing on Quest from the Unity editor</li>
+                        <li><span>Convai / UMA2</span>: AI NPCs for dynamic player interaction</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <div class="row">
+            <div class="demo-video">
+                <div class="demo-video-wrapper">
+                    <video controls playsinline preload="metadata" class="project-video">
+                        <source src="assets/case-zero_demo.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <div class="demo-video-title">Scenario-based Demo</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    var sidemenu = document.getElementById("sidemenu");
+
+    function openmenu(){
+        sidemenu.style.right = "0";
+    }
+    function closemenu(){
+        sidemenu.style.right = "-200px";
+    }
+</script>
+
+</body>
+</html>
