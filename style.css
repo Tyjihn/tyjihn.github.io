@@ -220,6 +220,18 @@ form .btn{
     grid-template-columns: repeat(2, 1fr);
     grid-gap: 30px;
 }
+.projects-category{
+    margin: 40px 0 20px;
+    font-size: 28px;
+    font-weight: 600;
+    color: #66b3eb;
+}
+.sub-title + .projects-category{
+    margin-top: 0;
+}
+.projects-list a:only-child{
+    grid-column: 1 / -1;
+}
 .projects-list a{
     text-decoration: none;
     font-size: 12px;
@@ -255,6 +267,16 @@ form .btn{
 }
 .project-item:hover h2{
     color: #fff;
+}
+
+/* ---------------skills---------------- */
+.skills-list{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-gap: 15px;
+}
+.about-tab-contents .skills-list li{
+    margin: 0;
 }
 
 /* ---------------reflexion---------------- */
@@ -468,6 +490,13 @@ nav .fa-solid{
     }
     .contact-left, .contact-right{
         flex-basis: 100%;
+    }
+
+    .skills-list{
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .skills-list li:last-child{
+        grid-column: 1 / -1;
     }
 
     /* reflexion */
