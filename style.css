@@ -283,6 +283,10 @@ form .btn{
     font-size: 15px;
     color: #66b3eb;
 }
+.project-col-1 .project-note{
+    color: #ababab;
+    font-style: italic;
+}
 .project-col-2{
     flex-basis: 50%;
     display: flex;
@@ -319,7 +323,7 @@ form .btn{
     color: #fff;
     transform: translateY(-2px);
 }
-.project-github-link a .fa-brands{
+.project-github-link a i{
     font-size: 24px;
 }
 .project-github-link a.play-link{

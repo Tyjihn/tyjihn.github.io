@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SynapSense - Seizure Alert Wearable</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://kit.fontawesome.com/19e3dbf869.js" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="container">
+    <nav>
+        <ul id="sidemenu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#projects">Projects</a></li>
+            <li><a href="index.html#contacts">Contact</a></li>
+            <i class="fa-solid fa-xmark" onclick="closemenu()"></i>
+        </ul>
+        <i class="fa-solid fa-bars" onclick="openmenu()"></i>
+    </nav>
+</div>
+<!-- ---------------project---------------- -->
+<div id="project">
+    <div class="container">
+        <div class="row">
+            <div class="project-col-1">
+                <h1 class="project-header">SynapSense</h1>
+                <p> A wrist-worn seizure alert prototype built on the XIAO nRF52840 Sense. It samples the on-board
+                    IMU, uses FFT and motion thresholds to detect sustained convulsive shaking, and sends an alert
+                    to a phone over Bluetooth Low Energy.
+                </p>
+                <p> <span>Hardware lead on a team of 3: soldered and assembled the device, co-wrote the firmware, and
+                    wrote the user manual.</span>
+                </p>
+                <p> <span class="project-note">Educational prototype, not a medical device.</span>
+                </p>
+                <p class="project-github-link">
+                    <a class="play-link" href="https://github.com/Tyjihn/synapsense" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-square-github"></i> View Source Code
+                    </a>
+                    <a href="assets/synapsense_manual.pdf" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-solid fa-file-pdf"></i> User Manual
+                    </a>
+                </p>
+            </div>
+            <div class="project-col-2">
+                <img src="assets/synapsense.jpg" alt="SynapSense wrist-worn seizure alert prototype">
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <div class="project-info-list">
+            <div class="row">
+                <div class="project-info-col-1">
+                    <h2><span>Features</span></h2>
+                    <ul>
+                        <li>6-axis IMU sampled over I2C at 64 Hz</li>
+                        <li>128-point FFT detecting 2-8 Hz rhythmic shaking</li>
+                        <li>Persistence score that filters out waves and short bursts</li>
+                        <li>Phone alerts through a custom BLE GATT service</li>
+                    </ul>
+                </div>
+                <div class="project-info-col-2">
+                    <h2><span>Tech Stack</span></h2>
+                    <ul>
+                        <li><span>C++</span>: firmware and detection logic</li>
+                        <li><span>XIAO nRF52840 Sense</span>: ARM Cortex-M4 board with on-board IMU</li>
+                        <li><span>PlatformIO</span>: build and upload toolchain</li>
+                        <li><span>arduinoFFT / Bluefruit</span>: signal processing and BLE</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <div class="row">
+            <div class="demo-video">
+                <div class="demo-video-wrapper">
+                    <video controls playsinline preload="metadata" class="project-video">
+                        <source src="assets/synapsense_demo.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <div class="demo-video-title">Simulated Motion Demo</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    var sidemenu = document.getElementById("sidemenu");
+
+    function openmenu(){
+        sidemenu.style.right = "0";
+    }
+    function closemenu(){
+        sidemenu.style.right = "-200px";
+    }
+</script>
+
+</body>
+</html>
